@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Berkah — Manajemen UMKM</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-icon">🛒</div>
+      <div>
+        <div class="brand-name">Toko Stecu</div>
+        <div class="brand-sub">Manajemen UMKM</div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Menu Utama</div>
+      <div class="nav-item active" data-page="dashboard">
+        <span>📊</span> Dashboard
+      </div>
+      <div class="nav-item" data-page="transaksi">
+        <span>🧾</span> Transaksi
+        <span class="nav-badge" id="badge-transaksi" style="display:none">0</span>
+      </div>
+      <div class="nav-item" data-page="produk">
+        <span>📦</span> Produk
+      </div>
+      <div class="nav-item" data-page="stok">
+        <span>🏪</span> Stok & Gudang
+        <span class="nav-badge warn" id="badge-stok" style="display:none">0</span>
+      </div>
+      <div class="nav-item" data-page="pelanggan">
+        <span>👥</span> Pelanggan
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Analitik</div>
+      <div class="nav-item" data-page="laporan">
+        <span>📈</span> Laporan
+      </div>
+      <div class="nav-item" data-page="keuangan">
+        <span>💰</span> Keuangan
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Lainnya</div>
+      <div class="nav-item" data-page="pengaturan">
+        <span>⚙️</span> Pengaturan
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">BU</div>
+      <div>
+        <div class="user-name">STECU GANG</div>
+        <div class="user-role">Pemilik Toko</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div style="flex:1;">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-sub" id="page-sub">Selamat datang! Berikut ringkasan hari ini.</div>
+    </div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="global-search" placeholder="Cari...">
+    </div>
+    <div class="icon-btn">🔔<span class="notif-dot"></span></div>
+    <button class="btn-primary" id="primary-action">+ Tambah Transaksi</button>
+  </div>
+
+  <div class="content">
+    <div class="page active" id="page-dashboard">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon green">💵</div>
+          <div class="kpi-label">Pendapatan Hari Ini</div>
+          <div class="kpi-value" id="kpi-pendapatan" style="color:var(--primary)">Rp 0</div>
+          <div class="kpi-change" id="kpi-pendapatan-sub" style="color:var(--text-muted)">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon amber">🧾</div>
+          <div class="kpi-label">Total Transaksi Hari Ini</div>
+          <div class="kpi-value" id="kpi-trx">0</div>
+          <div class="kpi-change up" id="kpi-trx-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon red">📦</div>
+          <div class="kpi-label">Stok Hampir Habis</div>
+          <div class="kpi-value" id="kpi-stok" style="color:var(--danger)">0</div>
+          <div class="kpi-change down" id="kpi-stok-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon blue">👥</div>
+          <div class="kpi-label">Pelanggan Terdaftar</div>
+          <div class="kpi-value" id="kpi-pelanggan" style="color:var(--info)">0</div>
+          <div class="kpi-change up">Total terdaftar</div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Penjualan 7 Hari Terakhir</div>
+              <div class="card-sub" id="weekly-total-label">—</div>
+            </div>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Kategori Produk</div>
+              <div class="card-sub">Berdasarkan penjualan</div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg width="90" height="90" viewBox="0 0 90 90" id="donut-svg">
+              <circle cx="45" cy="45" r="33" fill="none" stroke="#E5E7EB" stroke-width="14"/>
+              <circle cx="45" cy="45" r="33" fill="none" stroke="#1A6B4A" stroke-width="14" stroke-dasharray="83 124" stroke-dashoffset="-31"/>
+              <circle cx="45" cy="45" r="33" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="49 158" stroke-dashoffset="52"/>
+              <circle cx="45" cy="45" r="33" fill="none" stroke="#3B82F6" stroke-width="14" stroke-dasharray="37 170" stroke-dashoffset="101"/>
+              <circle cx="45" cy="45" r="33" fill="none" stroke="#EF4444" stroke-width="14" stroke-dasharray="38 169" stroke-dashoffset="138"/>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#1A6B4A"></div>Makanan<span class="legend-pct">40%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Minuman<span class="legend-pct">24%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Sembako<span class="legend-pct">18%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#EF4444"></div>Lainnya<span class="legend-pct">18%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Transaksi Terbaru</div>
+            <span onclick="goPage('transaksi')" style="font-size:11px;color:var(--primary);cursor:pointer;font-weight:600;">Lihat Semua →</span>
+          </div>
+          <table>
+            <thead><tr><th>ID</th><th>Pelanggan</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody id="dash-trx-body"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Peringatan Stok</div>
+            <span class="badge red" id="stok-warning-badge">0 Item</span>
+          </div>
+          <table>
+            <thead><tr><th>Produk</th><th>Sisa</th><th>Status</th></tr></thead>
+            <tbody id="dash-stok-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSAKSI -->
+    <div class="page" id="page-transaksi">
+      <div class="trx-filters">
+        <button class="filter-btn active" data-filter="semua">Semua</button>
+        <button class="filter-btn" data-filter="lunas">Lunas</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="batal">Batal</button>
+        <div style="margin-left:auto;font-size:12px;color:var(--text-muted);">Total: <strong id="trx-total-label" style="color:var(--text)">Rp 0</strong></div>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>No. Transaksi</th><th>Pelanggan</th><th>Produk</th><th>Qty</th><th>Total</th><th>Metode</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="trx-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PRODUK -->
+    <div class="page" id="page-produk">
+      <div class="toolbar">
+        <button class="filter-btn active" data-cat="semua">Semua</button>
+        <button class="filter-btn" data-cat="Makanan">Makanan</button>
+        <button class="filter-btn" data-cat="Minuman">Minuman</button>
+        <button class="filter-btn" data-cat="Sembako">Sembako</button>
+        <button class="filter-btn" data-cat="Lainnya">Lainnya</button>
+        <div style="margin-left:auto;">
+          <div class="search-box" style="width:160px;">
+            <span>🔍</span>
+            <input type="text" id="produk-search" placeholder="Cari produk...">
+          </div>
+        </div>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    <!-- STOK -->
+    <div class="page" id="page-stok">
+      <div class="stok-summary">
+        <div class="kpi-card"><div class="kpi-icon green">📦</div><div class="kpi-label">Total SKU</div><div class="kpi-value" id="stok-sku">0</div></div>
+        <div class="kpi-card"><div class="kpi-icon red">⚠️</div><div class="kpi-label">Hampir Habis</div><div class="kpi-value" id="stok-hampir" style="color:var(--danger)">0</div></div>
+        <div class="kpi-card"><div class="kpi-icon amber">📉</div><div class="kpi-label">Nilai Stok</div><div class="kpi-value" id="stok-nilai">Rp 0</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Manajemen Stok</div>
+          <button class="btn-primary" style="font-size:11px;padding:6px 12px;" onclick="openModal('tambah-produk')">+ Tambah Produk</button>
+        </div>
+        <table>
+          <thead><tr><th>SKU</th><th>Nama Produk</th><th>Kategori</th><th>Harga Jual</th><th>Stok</th><th>Min. Stok</th><th>Kondisi</th><th>Aksi</th></tr></thead>
+          <tbody id="stok-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PELANGGAN -->
+    <div class="page" id="page-pelanggan">
+      <div class="toolbar" style="margin-bottom:14px;">
+        <div style="font-size:12px;color:var(--text-muted);">Total <strong id="pelanggan-count" style="color:var(--text)">0</strong> pelanggan</div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="filter-btn active" data-tier="semua">Semua</button>
+          <button class="filter-btn" data-tier="VIP">VIP</button>
+          <button class="filter-btn" data-tier="Regular">Regular</button>
+        </div>
+      </div>
+      <div class="customer-grid" id="customer-grid"></div>
+    </div>
+
+    <!-- LAPORAN -->
+    <div class="page" id="page-laporan">
+      <div class="kpi-grid" style="margin-bottom:14px;">
+        <div class="kpi-card"><div class="kpi-icon green">💵</div><div class="kpi-label">Omzet Bulan Ini</div><div class="kpi-value" id="lap-omzet" style="color:var(--primary)">Rp 0</div></div>
+        <div class="kpi-card"><div class="kpi-icon amber">🧾</div><div class="kpi-label">Jumlah Transaksi</div><div class="kpi-value" id="lap-trxcount">0</div></div>
+        <div class="kpi-card"><div class="kpi-icon blue">💹</div><div class="kpi-label">Rata-rata per Transaksi</div><div class="kpi-value" id="lap-avg" style="color:var(--info)">Rp 0</div></div>
+        <div class="kpi-card"><div class="kpi-icon red">📦</div><div class="kpi-label">Produk Terjual</div><div class="kpi-value" id="lap-prodterjual">0 unit</div></div>
+      </div>
+      <div class="report-cards">
+        <div class="report-card"><div class="report-icon">📊</div><div class="report-name">Laporan Penjualan</div><div class="report-desc">Analisis harian, mingguan, bulanan</div></div>
+        <div class="report-card"><div class="report-icon">💹</div><div class="report-name">Laporan Laba Rugi</div><div class="report-desc">Pendapatan, HPP, dan keuntungan</div></div>
+        <div class="report-card"><div class="report-icon">📦</div><div class="report-name">Laporan Stok</div><div class="report-desc">Pergerakan stok masuk & keluar</div></div>
+        <div class="report-card" onclick="exportCSV()"><div class="report-icon">📤</div><div class="report-name">Export Transaksi CSV</div><div class="report-desc">Unduh data transaksi</div></div>
+        <div class="report-card"><div class="report-icon">👥</div><div class="report-name">Laporan Pelanggan</div><div class="report-desc">Data transaksi per pelanggan</div></div>
+        <div class="report-card"><div class="report-icon">🧾</div><div class="report-name">Laporan Pajak</div><div class="report-desc">Rekap untuk perpajakan</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Penjualan per Hari (Bulan Ini)</div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:4px;height:130px;padding-bottom:24px;position:relative;" id="lap-chart"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <div class="card-header"><div class="card-title">Produk Terlaris</div></div>
+        <table>
+          <thead><tr><th>Produk</th><th>Kategori</th><th>Qty Terjual</th><th>Pendapatan</th></tr></thead>
+          <tbody id="lap-terlaris"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- KEUANGAN -->
+    <div class="page" id="page-keuangan">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-icon green">💰</div><div class="kpi-label">Omzet Bulan Ini</div><div class="kpi-value" id="keu-omzet" style="color:var(--primary)">Rp 0</div></div>
+        <div class="kpi-card"><div class="kpi-icon red">📉</div><div class="kpi-label">Pengeluaran</div><div class="kpi-value" id="keu-keluar" style="color:var(--danger)">Rp 0</div></div>
+        <div class="kpi-card"><div class="kpi-icon amber">💹</div><div class="kpi-label">Laba Bersih</div><div class="kpi-value" id="keu-laba" style="color:#B45309">Rp 0</div></div>
+        <div class="kpi-card"><div class="kpi-icon blue">🏦</div><div class="kpi-label">Saldo Kas</div><div class="kpi-value" id="keu-saldo" style="color:var(--info)">Rp 0</div></div>
+      </div>
+      <!-- Form catat keuangan manual -->
+      <div class="keu-form">
+        <div class="form-group" style="margin:0;">
+          <div class="form-label">Keterangan</div>
+          <input class="form-input" id="keu-ket" placeholder="Contoh: Beli stok beras...">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <div class="form-label">Jenis</div>
+          <select class="form-input" id="keu-jenis">
+            <option value="masuk">Pemasukan</option>
+            <option value="keluar">Pengeluaran</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <div class="form-label">Nominal (Rp)</div>
+          <input class="form-input" id="keu-nominal" type="number" placeholder="0" min="0">
+        </div>
+        <div style="padding-bottom:1px;">
+          <button class="btn-save" onclick="tambahKeuangan()" style="width:100%;padding:8px 14px;">+ Catat</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Riwayat Keuangan</div>
+          <span style="font-size:11px;color:var(--text-muted);" id="keu-count">0 entri</span>
+        </div>
+        <table>
+          <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Nominal</th><th>Saldo</th><th>Aksi</th></tr></thead>
+          <tbody id="keu-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PENGATURAN -->
+    <div class="page" id="page-pengaturan">
+      <div class="bottom-row">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px;">Profil Toko</div>
+          <div class="form-group"><label class="form-label">Nama Toko</label><input class="form-input" id="set-nama" placeholder="Nama toko"></div>
+          <div class="form-group"><label class="form-label">Alamat</label><input class="form-input" id="set-alamat" placeholder="Alamat toko"></div>
+          <div class="form-group"><label class="form-label">No. Telepon</label><input class="form-input" id="set-telp" placeholder="+62..."></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="set-email" placeholder="email@..."></div>
+          <button class="btn-save" style="width:100%;margin-top:4px;" onclick="simpanPengaturan()">Simpan Perubahan</button>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:12px;">
+            <div class="card-title" style="margin-bottom:12px;">Metode Pembayaran</div>
+            <div id="metode-bayar"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:8px;">Data &amp; Reset</div>
+            <p style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">Reset akan menghapus semua data transaksi dan keuangan.</p>
+            <button onclick="resetData()" style="background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;border-radius:7px;padding:7px 12px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;">🗑️ Reset Semua Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL TAMBAH TRANSAKSI -->
+<div class="modal-overlay" id="modal-transaksi">
+  <div class="modal">
+    <div class="modal-title">Tambah Transaksi Baru</div>
+    <div class="modal-sub">Isi detail transaksi penjualan</div>
+    <div class="form-group">
+      <label class="form-label">Pelanggan</label>
+      <input class="form-input" id="trx-pelanggan" placeholder="Nama pelanggan atau umum">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Produk</label>
+      <select class="form-input" id="trx-produk" onchange="updateHarga()">
+        <option value="">Pilih produk...</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Jumlah</label>
+        <input class="form-input" id="trx-qty" type="number" value="1" min="1" oninput="updateTotal()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Diskon (%)</label>
+        <input class="form-input" id="trx-diskon" type="number" value="0" min="0" max="100" oninput="updateTotal()">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Metode Bayar</label>
+      <select class="form-input" id="trx-metode">
+        <option>Tunai</option><option>Transfer Bank</option><option>QRIS</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-input" id="trx-status">
+        <option value="Lunas">Lunas</option>
+        <option value="Pending">Pending</option>
+        <option value="Batal">Batal</option>
+      </select>
+    </div>
+    <div style="background:var(--primary-light);border-radius:8px;padding:10px 12px;margin-bottom:4px;">
+      <div style="font-size:11px;color:var(--text-muted);">Total Pembayaran</div>
+      <div style="font-size:18px;font-weight:700;color:var(--primary);" id="trx-total-preview">Rp 0</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-transaksi')">Batal</button>
+      <button class="btn-save" onclick="simpanTransaksi()">💾 Simpan Transaksi</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH PRODUK -->
+<div class="modal-overlay" id="modal-tambah-produk">
+  <div class="modal">
+    <div class="modal-title" id="prod-modal-title">Tambah Produk Baru</div>
+    <div class="modal-sub">Masukkan data produk</div>
+    <input type="hidden" id="edit-produk-idx" value="-1">
+    <div class="form-group"><label class="form-label">Nama Produk</label><input class="form-input" id="p-nama" placeholder="Nama produk"></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Kategori</label>
+        <select class="form-input" id="p-kategori">
+          <option>Makanan</option><option>Minuman</option><option>Sembako</option><option>Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ikon (emoji)</label>
+        <input class="form-input" id="p-ikon" placeholder="🛒" maxlength="4">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Harga Jual (Rp)</label><input class="form-input" id="p-harga" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Stok Awal</label><input class="form-input" id="p-stok" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Min. Stok (peringatan)</label><input class="form-input" id="p-min" type="number" min="0" value="10"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-tambah-produk')">Batal</button>
+      <button class="btn-save" onclick="simpanProduk()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RESTOCK -->
+<div class="modal-overlay" id="modal-restock">
+  <div class="modal" style="width:320px;">
+    <div class="modal-title">Restock Produk</div>
+    <div class="modal-sub" id="restock-nama">—</div>
+    <input type="hidden" id="restock-idx">
+    <div class="form-group">
+      <label class="form-label">Tambah Stok (unit)</label>
+      <input class="form-input" id="restock-qty" type="number" min="1" value="10">
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-restock')">Batal</button>
+      <button class="btn-save" onclick="simpanRestock()">✅ Restock</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH PELANGGAN -->
+<div class="modal-overlay" id="modal-pelanggan">
+  <div class="modal" style="width:360px;">
+    <div class="modal-title">Tambah Pelanggan</div>
+    <div class="modal-sub">Data pelanggan baru</div>
+    <div class="form-group"><label class="form-label">Nama</label><input class="form-input" id="cust-nama" placeholder="Nama pelanggan"></div>
+    <div class="form-group"><label class="form-label">No. Telepon</label><input class="form-input" id="cust-telp" placeholder="0812-xxx-xxxx"></div>
+    <div class="form-group">
+      <label class="form-label">Tier</label>
+      <select class="form-input" id="cust-tier"><option>Regular</option><option>VIP</option></select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-pelanggan')">Batal</button>
+      <button class="btn-save" onclick="simpanPelanggan()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== STATE MANAGEMENT ====================
+
+const DEFAULT_PRODUK = [
+  {nama:'Beras 5kg Premium',kategori:'Sembako',harga:75000,stok:3,min:10,ikon:'🌾'},
+  {nama:'Minyak Goreng 2L',kategori:'Sembako',harga:38000,stok:8,min:10,ikon:'🫙'},
+  {nama:'Indomie Goreng',kategori:'Makanan',harga:3500,stok:148,min:20,ikon:'🍜'},
+  {nama:'Kopi Kapal Api',kategori:'Minuman',harga:8000,stok:56,min:15,ikon:'☕'},
+  {nama:'Gula Pasir 1kg',kategori:'Sembako',harga:15000,stok:12,min:10,ikon:'🍬'},
+  {nama:'Aqua 600ml',kategori:'Minuman',harga:5000,stok:240,min:30,ikon:'💧'},
+];
+const DEFAULT_PELANGGAN = [
+  {nama:'Siti Rahma',telp:'0812-xxx-1234',tier:'VIP',warna:'#1A6B4A'},
+  {nama:'Andi Wijaya',telp:'0813-xxx-5678',tier:'Regular',warna:'#2563EB'},
+  {nama:'Dewi Sari',telp:'0857-xxx-9012',tier:'VIP',warna:'#7C3AED'},
+  {nama:'Maya Putri',telp:'0821-xxx-7890',tier:'VIP',warna:'#DC2626'},
+];
+const DEFAULT_TRANSAKSI = [];
+const DEFAULT_KEUANGAN = [];
+const DEFAULT_PENGATURAN = {nama:'Toko Berkah',alamat:'Jl. Pahlawan No. 12, Bandung',telp:'+62 812 3456 7890',email:'tokoberkah@gmail.com'};
+
+function load(key, def) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+  catch(e) { return def; }
+}
+function save(key, data) {
+  try { localStorage.setItem(key, JSON.stringify(data)); } catch(e) {}
+}
+
+let produk = load('tb_produk', JSON.parse(JSON.stringify(DEFAULT_PRODUK)));
+let pelanggan = load('tb_pelanggan', JSON.parse(JSON.stringify(DEFAULT_PELANGGAN)));
+let transaksi = load('tb_transaksi', []);
+let keuangan = load('tb_keuangan', []);
+let pengaturan = load('tb_pengaturan', {...DEFAULT_PENGATURAN});
+
+// ==================== NAVIGATION ====================
+
+const pageConfig = {
+  dashboard:{title:'Dashboard',sub:'Selamat datang! Berikut ringkasan hari ini.',action:'+ Tambah Transaksi',fn:'openModal("modal-transaksi")'},
+  transaksi:{title:'Transaksi',sub:'Kelola semua transaksi penjualan.',action:'+ Transaksi Baru',fn:'openModal("modal-transaksi")'},
+  produk:{title:'Produk',sub:'Kelola katalog produk toko Anda.',action:'+ Tambah Produk',fn:'openModal("modal-tambah-produk")'},
+  stok:{title:'Stok & Gudang',sub:'Monitor ketersediaan stok secara real-time.',action:'+ Tambah Produk',fn:'openModal("modal-tambah-produk")'},
+  pelanggan:{title:'Pelanggan',sub:'Data dan riwayat pembelian pelanggan.',action:'+ Tambah Pelanggan',fn:'openModal("modal-pelanggan")'},
+  laporan:{title:'Laporan',sub:'Analisis dan laporan bisnis Anda.',action:'⬇ Export CSV',fn:'exportCSV()'},
+  keuangan:{title:'Keuangan',sub:'Rekap arus kas dan keuangan toko.',action:'',fn:''},
+  pengaturan:{title:'Pengaturan',sub:'Konfigurasi toko dan akun Anda.',action:'',fn:''},
+};
+
+function goPage(id) {
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === id);
+  });
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const cfg = pageConfig[id];
+  document.getElementById('page-title').textContent = cfg.title;
+  document.getElementById('page-sub').textContent = cfg.sub;
+  const btn = document.getElementById('primary-action');
+  btn.textContent = cfg.action;
+  btn.style.display = cfg.action ? 'flex' : 'none';
+  btn.onclick = cfg.fn ? new Function(cfg.fn) : null;
+  renderPage(id);
+}
+
+document.querySelectorAll('.nav-item').forEach(el => {
+  el.addEventListener('click', () => goPage(el.dataset.page));
+});
+document.getElementById('primary-action').onclick = () => openModal('modal-transaksi');
+
+// ==================== RENDER ====================
+
+function renderPage(id) {
+  if(id==='dashboard') renderDashboard();
+  else if(id==='transaksi') renderTransaksi();
+  else if(id==='produk') renderProduk();
+  else if(id==='stok') renderStok();
+  else if(id==='pelanggan') renderPelanggan();
+  else if(id==='laporan') renderLaporan();
+  else if(id==='keuangan') renderKeuangan();
+  else if(id==='pengaturan') renderPengaturan();
+}
+
+function fmtRp(n) {
+  if(n >= 1000000) return 'Rp '+(n/1000000).toFixed(1).replace('.0','')+'Jt';
+  if(n >= 1000) return 'Rp '+(n/1000).toFixed(0)+'K';
+  return 'Rp '+n.toLocaleString('id-ID');
+}
+function fmtRpFull(n) { return 'Rp '+Math.round(n).toLocaleString('id-ID'); }
+
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function monthStr() { return new Date().toISOString().slice(0,7); }
+
+// ---- DASHBOARD ----
+function renderDashboard() {
+  const today = todayStr();
+  const trxToday = transaksi.filter(t => t.tanggal && t.tanggal.startsWith(today));
+  const pendapatanToday = trxToday.filter(t=>t.status==='Lunas').reduce((s,t)=>s+t.total,0);
+  document.getElementById('kpi-pendapatan').textContent = fmtRp(pendapatanToday);
+  document.getElementById('kpi-pendapatan-sub').textContent = trxToday.length + ' transaksi hari ini';
+  document.getElementById('kpi-trx').textContent = trxToday.length;
+  const stokKritis = produk.filter(p=>p.stok<=p.min);
+  document.getElementById('kpi-stok').textContent = stokKritis.length;
+  document.getElementById('kpi-stok-sub').textContent = stokKritis.length > 0 ? '▼ Perlu restock segera' : 'Stok aman';
+  document.getElementById('kpi-pelanggan').textContent = pelanggan.length;
+  // recent trx
+  const recent = [...transaksi].reverse().slice(0,5);
+  const scMap = {Lunas:'green',Pending:'amber',Batal:'red'};
+  document.getElementById('dash-trx-body').innerHTML = recent.length ? recent.map(t=>`
+    <tr>
+      <td style="font-weight:600;color:var(--primary)">${t.id}</td>
+      <td>${t.pelanggan||'Umum'}</td>
+      <td style="font-weight:700">${fmtRpFull(t.total)}</td>
+      <td><span class="badge ${scMap[t.status]||'gray'}">${t.status}</span></td>
+    </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">Belum ada transaksi</td></tr>';
+  // stok peringatan
+  const stokWarn = produk.filter(p=>p.stok<=p.min);
+  document.getElementById('stok-warning-badge').textContent = stokWarn.length+' Item';
+  document.getElementById('dash-stok-body').innerHTML = stokWarn.length ? stokWarn.map(p=>`
+    <tr>
+      <td>${p.ikon} ${p.nama}</td>
+      <td style="font-weight:700;color:${p.stok<=p.min/2?'var(--danger)':'#B45309'}">${p.stok}</td>
+      <td><span class="badge ${p.stok<=p.min/2?'red':'amber'}">${p.stok<=p.min/2?'Kritis':'Rendah'}</span></td>
+    </tr>`).join('') : '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:20px;">Semua stok aman ✅</td></tr>';
+  // badges sidebar
+  const pending = transaksi.filter(t=>t.status==='Pending').length;
+  const bTrx = document.getElementById('badge-transaksi');
+  bTrx.textContent = pending; bTrx.style.display = pending>0?'inline-flex':'none';
+  const bStok = document.getElementById('badge-stok');
+  bStok.textContent = stokKritis.length; bStok.style.display = stokKritis.length>0?'inline-flex':'none';
+  // weekly bar chart
+  renderWeeklyChart();
+  // weekly total
+  const week = getWeekData();
+  const weekTotal = week.reduce((s,d)=>s+d.v,0);
+  document.getElementById('weekly-total-label').textContent = fmtRp(weekTotal)+' total 7 hari ini';
+}
+
+function getWeekData() {
+  const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  const result = [];
+  for(let i=6;i>=0;i--) {
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const key = d.toISOString().slice(0,10);
+    const total = transaksi.filter(t=>t.tanggal&&t.tanggal.startsWith(key)&&t.status==='Lunas').reduce((s,t)=>s+t.total,0);
+    result.push({d:days[d.getDay()],v:total,key});
+  }
+  return result;
+}
+
+function renderWeeklyChart() {
+  const data = getWeekData();
+  const max = Math.max(...data.map(d=>d.v),1);
+  const c = document.getElementById('bar-chart');
+  c.innerHTML = '';
+  const line = document.createElement('div');
+  line.style.cssText = 'position:absolute;bottom:20px;left:0;right:0;height:1px;background:var(--border);';
+  c.appendChild(line);
+  const today = todayStr();
+  data.forEach(d => {
+    const g = document.createElement('div');
+    g.className = 'bar-group';
+    const b = document.createElement('div');
+    b.className = 'bar';
+    const h = Math.max((d.v/max)*100, d.v>0?4:0);
+    b.style.height = h+'px';
+    b.style.background = d.key===today ? 'var(--primary)' : 'var(--primary-light)';
+    b.title = fmtRpFull(d.v);
+    const lbl = document.createElement('span');
+    lbl.className = 'bar-lbl';
+    lbl.textContent = d.d;
+    g.appendChild(b); g.appendChild(lbl);
+    c.appendChild(g);
+  });
+}
+
+// ---- TRANSAKSI ----
+let trxFilter = 'semua';
+function renderTransaksi() {
+  let data = [...transaksi].reverse();
+  if(trxFilter !== 'semua') data = data.filter(t => t.status.toLowerCase() === trxFilter);
+  const total = data.filter(t=>t.status==='Lunas').reduce((s,t)=>s+t.total,0);
+  document.getElementById('trx-total-label').textContent = fmtRpFull(total);
+  const scMap = {Lunas:'green',Pending:'amber',Batal:'red'};
+  document.getElementById('trx-body').innerHTML = data.length ? data.map(t=>`
+    <tr>
+      <td style="font-weight:600;color:var(--primary)">${t.id}</td>
+      <td>${t.pelanggan||'Umum'}</td>
+      <td style="color:var(--text-muted)">${t.produkNama||'-'}</td>
+      <td>${t.qty}</td>
+      <td style="font-weight:600">${fmtRpFull(t.total)}</td>
+      <td><span class="badge gray">${t.metode||'-'}</span></td>
+      <td style="color:var(--text-muted)">${t.jam||'-'}</td>
+      <td><span class="badge ${scMap[t.status]||'gray'}">${t.status}</span></td>
+      <td><button class="btn-danger" onclick="hapusTransaksi('${t.id}')">Hapus</button></td>
+    </tr>`).join('') : '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:24px;">Belum ada transaksi</td></tr>';
+  document.querySelectorAll('.trx-filters .filter-btn').forEach(b => {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('.trx-filters .filter-btn').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+      trxFilter = this.dataset.filter;
+      renderTransaksi();
+    });
+  });
+}
+
+// ---- PRODUK ----
+let produkCatFilter = 'semua';
+function renderProduk() {
+  let data = produk;
+  if(produkCatFilter !== 'semua') data = data.filter(p=>p.kategori===produkCatFilter);
+  const q = (document.getElementById('produk-search').value||'').toLowerCase();
+  if(q) data = data.filter(p=>p.nama.toLowerCase().includes(q));
+  document.getElementById('product-grid').innerHTML = data.map((p,i)=>{
+    const idx = produk.indexOf(p);
+    const sc = p.stok <= p.min/2 ? 'red' : p.stok <= p.min ? 'amber' : 'green';
+    const bg = sc==='green'?'var(--primary-light)':sc==='amber'?'var(--accent-light)':'var(--danger-light)';
+    return `<div class="product-card">
+      <div class="product-img" style="background:${bg}">${p.ikon||'📦'}</div>
+      <div class="product-body">
+        <div class="product-name">${p.nama}</div>
+        <div class="product-cat">${p.kategori}</div>
+        <div class="product-price">${fmtRpFull(p.harga)}</div>
+        <div class="product-stock">Stok: <strong style="color:${sc==='green'?'#16A34A':sc==='amber'?'#B45309':'var(--danger)'}">${p.stok} unit</strong></div>
+        <div class="product-foot">
+          <span class="badge ${sc}">${sc==='green'?'Tersedia':sc==='amber'?'Hampir Habis':'Kritis'}</span>
+          <span style="font-size:11px;color:var(--primary);cursor:pointer;font-weight:600;" onclick="editProduk(${idx})">Edit ✏️</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<div style="color:var(--text-muted);text-align:center;padding:30px;grid-column:1/-1;">Tidak ada produk ditemukan</div>';
+  document.querySelectorAll('.toolbar .filter-btn').forEach(b => {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('.toolbar .filter-btn').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+      produkCatFilter = this.dataset.cat;
+      renderProduk();
+    });
+  });
+  document.getElementById('produk-search').oninput = renderProduk;
+}
+
+// ---- STOK ----
+function renderStok() {
+  document.getElementById('stok-sku').textContent = produk.length;
+  const hampir = produk.filter(p=>p.stok<=p.min).length;
+  document.getElementById('stok-hampir').textContent = hampir;
+  const nilai = produk.reduce((s,p)=>s+p.stok*p.harga,0);
+  document.getElementById('stok-nilai').textContent = fmtRp(nilai);
+  document.getElementById('stok-body').innerHTML = produk.map((p,i)=>{
+    const sc = p.stok <= p.min/2 ? 'red' : p.stok <= p.min ? 'amber' : 'green';
+    return `<tr>
+      <td style="color:var(--text-muted);font-size:11px;">SKU-${String(i+101).padStart(4,'0')}</td>
+      <td style="font-weight:600">${p.ikon||'📦'} ${p.nama}</td>
+      <td><span class="tag">${p.kategori}</span></td>
+      <td>${fmtRpFull(p.harga)}</td>
+      <td style="font-weight:700;color:${sc==='green'?'#16A34A':sc==='amber'?'#B45309':'var(--danger)'}">${p.stok}</td>
+      <td style="color:var(--text-muted)">${p.min}</td>
+      <td><span class="badge ${sc}">${sc==='green'?'Normal':sc==='amber'?'Rendah':'Kritis'}</span></td>
+      <td style="display:flex;gap:6px;align-items:center;">
+        <button class="btn-warning" onclick="openRestock(${i})">Restock</button>
+        <button onclick="editProduk(${i})" style="background:none;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-family:inherit;color:var(--text-muted);">Edit</button>
+        <button onclick="hapusProduk(${i})" style="background:none;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-family:inherit;color:var(--danger);">Hapus</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:20px;">Belum ada produk</td></tr>';
+}
+
+// ---- PELANGGAN ----
+let custFilter = 'semua';
+function renderPelanggan() {
+  // Hitung total belanja & trx per pelanggan
+  const custStats = {};
+  pelanggan.forEach(c => { custStats[c.nama] = {total:0,trx:0}; });
+  transaksi.filter(t=>t.status==='Lunas').forEach(t => {
+    const n = t.pelanggan||'Umum';
+    if(!custStats[n]) custStats[n] = {total:0,trx:0};
+    custStats[n].total += t.total;
+    custStats[n].trx++;
+  });
+  document.getElementById('pelanggan-count').textContent = pelanggan.length;
+  let data = pelanggan;
+  if(custFilter !== 'semua') data = data.filter(c=>c.tier===custFilter);
+  const colors = ['#1A6B4A','#2563EB','#7C3AED','#DC2626','#B45309','#6B7280','#0F6E56','#92400E'];
+  document.getElementById('customer-grid').innerHTML = data.map((c,i)=>{
+    const s = custStats[c.nama]||{total:0,trx:0};
+    const initials = c.nama.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const color = c.warna || colors[i%colors.length];
+    const tierBadge = c.tier==='VIP'?'green':c.tier==='Regular'?'blue':'gray';
+    return `<div class="customer-card">
+      <div class="cust-avatar" style="background:${color}">${initials}</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:2px;">${c.nama}</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">${c.telp||'-'}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span style="font-size:11px;color:var(--text-muted);">Total Belanja</span>
+        <span style="font-size:12px;font-weight:700;color:var(--primary)">${fmtRp(s.total)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;color:var(--text-muted);">${s.trx} transaksi</span>
+        <span class="badge ${tierBadge}">${c.tier}</span>
+      </div>
+    </div>`;
+  }).join('') || '<div style="color:var(--text-muted);text-align:center;padding:30px;grid-column:1/-1;">Belum ada pelanggan</div>';
+  document.querySelectorAll('[data-tier]').forEach(b => {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('[data-tier]').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+      custFilter = this.dataset.tier;
+      renderPelanggan();
+    });
+  });
+}
+
+// ---- LAPORAN ----
+function renderLaporan() {
+  const month = monthStr();
+  const trxBulan = transaksi.filter(t=>t.tanggal&&t.tanggal.startsWith(month)&&t.status==='Lunas');
+  const omzet = trxBulan.reduce((s,t)=>s+t.total,0);
+  const count = trxBulan.length;
+  const avg = count>0?omzet/count:0;
+  const unitTerjual = trxBulan.reduce((s,t)=>s+(t.qty||0),0);
+  document.getElementById('lap-omzet').textContent = fmtRpFull(omzet);
+  document.getElementById('lap-trxcount').textContent = count;
+  document.getElementById('lap-avg').textContent = fmtRp(avg);
+  document.getElementById('lap-prodterjual').textContent = unitTerjual+' unit';
+  // Chart harian bulan ini
+  const c = document.getElementById('lap-chart');
+  c.innerHTML = '';
+  const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth()+1, 0).getDate();
+  const dailyData = [];
+  for(let d=1;d<=daysInMonth;d++) {
+    const key = month+'-'+String(d).padStart(2,'0');
+    const v = transaksi.filter(t=>t.tanggal&&t.tanggal.startsWith(key)&&t.status==='Lunas').reduce((s,t)=>s+t.total,0);
+    dailyData.push({d,v});
+  }
+  const maxV = Math.max(...dailyData.map(d=>d.v),1);
+  const todayD = new Date().getDate();
+  dailyData.forEach(d => {
+    const g = document.createElement('div');
+    g.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;';
+    const b = document.createElement('div');
+    const h = Math.max((d.v/maxV)*100,d.v>0?3:0);
+    b.style.cssText = `width:100%;height:${h}px;background:${d.d===todayD?'var(--primary)':'var(--primary-light)'};border-radius:2px 2px 0 0;cursor:pointer;`;
+    if(d.v>0) b.title = `${d.d}: ${fmtRpFull(d.v)}`;
+    const lbl = document.createElement('span');
+    lbl.style.cssText = 'font-size:8px;color:var(--text-light);';
+    lbl.textContent = d.d%5===0||d.d===1?d.d:'';
+    g.appendChild(b); g.appendChild(lbl);
+    c.appendChild(g);
+  });
+  // Produk terlaris
+  const prodStats = {};
+  transaksi.filter(t=>t.status==='Lunas').forEach(t=>{
+    const k = t.produkNama||'Lainnya';
+    if(!prodStats[k]) prodStats[k]={qty:0,total:0,kat:t.produkKat||'-'};
+    prodStats[k].qty += t.qty||0;
+    prodStats[k].total += t.total;
+  });
+  const sorted = Object.entries(prodStats).sort((a,b)=>b[1].total-a[1].total).slice(0,8);
+  document.getElementById('lap-terlaris').innerHTML = sorted.length ? sorted.map(([nama,s])=>`
+    <tr>
+      <td style="font-weight:600">${nama}</td>
+      <td><span class="tag">${s.kat}</span></td>
+      <td>${s.qty}</td>
+      <td style="font-weight:600;color:var(--primary)">${fmtRpFull(s.total)}</td>
+    </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">Belum ada data penjualan</td></tr>';
+}
+
+// ---- KEUANGAN ----
+function renderKeuangan() {
+  // Kalkulasi dari transaksi (otomatis) + keuangan manual
+  const month = monthStr();
+  const trxMasuk = transaksi.filter(t=>t.status==='Lunas'&&t.tanggal&&t.tanggal.startsWith(month)).reduce((s,t)=>s+t.total,0);
+  const manualMasuk = keuangan.filter(k=>k.jenis==='masuk').reduce((s,k)=>s+k.nominal,0);
+  const manualKeluar = keuangan.filter(k=>k.jenis==='keluar').reduce((s,k)=>s+k.nominal,0);
+  const totalMasuk = trxMasuk + manualMasuk;
+  const laba = totalMasuk - manualKeluar;
+  document.getElementById('keu-omzet').textContent = fmtRpFull(totalMasuk);
+  document.getElementById('keu-keluar').textContent = fmtRpFull(manualKeluar);
+  document.getElementById('keu-laba').textContent = fmtRpFull(laba);
+  // Saldo = semua masuk - semua keluar
+  const allMasuk = transaksi.filter(t=>t.status==='Lunas').reduce((s,t)=>s+t.total,0) + keuangan.filter(k=>k.jenis==='masuk').reduce((s,k)=>s+k.nominal,0);
+  const allKeluar = keuangan.filter(k=>k.jenis==='keluar').reduce((s,k)=>s+k.nominal,0);
+  document.getElementById('keu-saldo').textContent = fmtRpFull(allMasuk - allKeluar);
+  document.getElementById('keu-count').textContent = keuangan.length + ' entri';
+  // Gabung data keuangan: transaksi lunas + manual entries, diurutkan terbaru
+  let saldo = allMasuk - allKeluar;
+  const combined = [];
+  // Manual entries
+  keuangan.forEach(k => {
+    combined.push({
+      tgl: k.tgl, ket: k.keterangan, jenis: k.jenis,
+      nominal: k.nominal, id: k.id, manual: true
+    });
+  });
+  // Transaksi otomatis
+  transaksi.filter(t=>t.status==='Lunas').forEach(t => {
+    combined.push({
+      tgl: t.tanggal, ket: 'Penjualan: '+t.produkNama, jenis:'masuk',
+      nominal: t.total, id: t.id, manual: false
+    });
+  });
+  combined.sort((a,b) => (b.tgl||'').localeCompare(a.tgl||''));
+  // Hitung saldo running
+  let runSaldo = allMasuk - allKeluar;
+  const rows = combined.map(e => {
+    const thisSaldo = runSaldo;
+    if(e.jenis==='masuk') runSaldo -= e.nominal;
+    else runSaldo += e.nominal;
+    return `<tr>
+      <td style="color:var(--text-muted)">${e.tgl||'-'}</td>
+      <td>${e.ket}</td>
+      <td><span class="badge ${e.jenis==='masuk'?'green':'red'}">${e.jenis==='masuk'?'Masuk':'Keluar'}</span></td>
+      <td style="color:${e.jenis==='masuk'?'#16A34A':'var(--danger)'};font-weight:600">${e.jenis==='masuk'?'+':'-'}${fmtRpFull(e.nominal)}</td>
+      <td style="font-weight:600">${fmtRpFull(thisSaldo)}</td>
+      <td>${e.manual?`<button class="btn-danger" onclick="hapusKeuangan('${e.id}')">Hapus</button>`:'-'}</td>
+    </tr>`;
+  });
+  document.getElementById('keu-body').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">Belum ada riwayat keuangan</td></tr>';
+}
+
+// ---- PENGATURAN ----
+function renderPengaturan() {
+  const s = pengaturan;
+  document.getElementById('set-nama').value = s.nama||'';
+  document.getElementById('set-alamat').value = s.alamat||'';
+  document.getElementById('set-telp').value = s.telp||'';
+  document.getElementById('set-email').value = s.email||'';
+  const metodes = ['Tunai / Cash','Transfer Bank (BCA, Mandiri)','QRIS / GoPay / OVO','Kartu Debit/Kredit'];
+  document.getElementById('metode-bayar').innerHTML = metodes.map((m,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:12px;">${m}</span>
+      <span style="width:36px;height:20px;border-radius:10px;background:${i<3?'var(--primary)':'var(--border)'};display:flex;align-items:center;cursor:pointer;padding:2px;" onclick="toggleSwitch(this)">
+        <span style="width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s;${i<3?'margin-left:auto':''}"></span>
+      </span>
+    </div>`).join('');
+}
+
+// ==================== ACTIONS ====================
+
+function updateHarga() {
+  const sel = document.getElementById('trx-produk');
+  const idx = sel.value;
+  updateTotal();
+}
+
+function updateTotal() {
+  const idx = parseInt(document.getElementById('trx-produk').value);
+  const qty = parseInt(document.getElementById('trx-qty').value)||1;
+  const diskon = parseFloat(document.getElementById('trx-diskon').value)||0;
+  if(isNaN(idx)||idx<0||!produk[idx]) {
+    document.getElementById('trx-total-preview').textContent = 'Rp 0';
+    return;
+  }
+  const harga = produk[idx].harga;
+  const total = harga * qty * (1 - diskon/100);
+  document.getElementById('trx-total-preview').textContent = fmtRpFull(total);
+}
+
+function populateProdukSelect() {
+  const sel = document.getElementById('trx-produk');
+  sel.innerHTML = '<option value="">Pilih produk...</option>';
+  produk.forEach((p,i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = p.nama+' — '+fmtRpFull(p.harga);
+    sel.appendChild(opt);
+  });
+}
+
+function simpanTransaksi() {
+  const pel = document.getElementById('trx-pelanggan').value.trim()||'Umum';
+  const idx = parseInt(document.getElementById('trx-produk').value);
+  const qty = parseInt(document.getElementById('trx-qty').value)||1;
+  const diskon = parseFloat(document.getElementById('trx-diskon').value)||0;
+  const metode = document.getElementById('trx-metode').value;
+  const status = document.getElementById('trx-status').value;
+  if(isNaN(idx)||idx<0||!produk[idx]) { showToast('⚠️ Pilih produk terlebih dahulu!'); return; }
+  if(qty<1) { showToast('⚠️ Jumlah harus minimal 1'); return; }
+  const p = produk[idx];
+  if(status==='Lunas' && p.stok < qty) { showToast('⚠️ Stok tidak cukup! Sisa: '+p.stok); return; }
+  const total = p.harga * qty * (1 - diskon/100);
+  const now = new Date();
+  const trxId = '#T-'+String(transaksi.length+1).padStart(4,'0');
+  const entry = {
+    id: trxId,
+    pelanggan: pel,
+    produkIdx: idx,
+    produkNama: p.nama,
+    produkKat: p.kategori,
+    qty, total: Math.round(total), metode, status,
+    diskon,
+    tanggal: now.toISOString().slice(0,10),
+    jam: now.toTimeString().slice(0,5)
+  };
+  transaksi.push(entry);
+  save('tb_transaksi', transaksi);
+  // Kurangi stok jika lunas
+  if(status==='Lunas') {
+    produk[idx].stok = Math.max(0, produk[idx].stok - qty);
+    save('tb_produk', produk);
+  }
+  closeModal('modal-transaksi');
+  showToast('✅ Transaksi '+trxId+' berhasil disimpan!');
+  renderDashboard();
+}
+
+function hapusTransaksi(id) {
+  if(!confirm('Hapus transaksi '+id+'?')) return;
+  const t = transaksi.find(x=>x.id===id);
+  if(t && t.status==='Lunas') {
+    produk[t.produkIdx].stok += t.qty;
+    save('tb_produk', produk);
+  }
+  transaksi = transaksi.filter(x=>x.id!==id);
+  save('tb_transaksi', transaksi);
+  renderTransaksi();
+  renderDashboard();
+  showToast('🗑️ Transaksi dihapus');
+}
+
+function simpanProduk() {
+  const editIdx = parseInt(document.getElementById('edit-produk-idx').value);
+  const nama = document.getElementById('p-nama').value.trim();
+  const kategori = document.getElementById('p-kategori').value;
+  const ikon = document.getElementById('p-ikon').value.trim()||'📦';
+  const harga = parseInt(document.getElementById('p-harga').value)||0;
+  const stok = parseInt(document.getElementById('p-stok').value)||0;
+  const min = parseInt(document.getElementById('p-min').value)||10;
+  if(!nama) { showToast('⚠️ Nama produk wajib diisi!'); return; }
+  if(editIdx>=0) {
+    produk[editIdx] = {...produk[editIdx], nama, kategori, ikon, harga, min, stok};
+    showToast('✅ Produk berhasil diperbarui!');
+  } else {
+    produk.push({nama,kategori,ikon,harga,stok,min});
+    showToast('✅ Produk '+nama+' berhasil ditambahkan!');
+  }
+  save('tb_produk', produk);
+  closeModal('modal-tambah-produk');
+  renderProduk(); renderStok(); renderDashboard();
+}
+
+function editProduk(idx) {
+  document.getElementById('prod-modal-title').textContent = 'Edit Produk';
+  document.getElementById('edit-produk-idx').value = idx;
+  const p = produk[idx];
+  document.getElementById('p-nama').value = p.nama;
+  document.getElementById('p-kategori').value = p.kategori;
+  document.getElementById('p-ikon').value = p.ikon||'📦';
+  document.getElementById('p-harga').value = p.harga;
+  document.getElementById('p-stok').value = p.stok;
+  document.getElementById('p-min').value = p.min;
+  openModal('modal-tambah-produk');
+}
+
+function hapusProduk(idx) {
+  if(!confirm('Hapus produk '+produk[idx].nama+'?')) return;
+  produk.splice(idx,1);
+  save('tb_produk', produk);
+  renderStok(); renderProduk(); renderDashboard();
+  showToast('🗑️ Produk dihapus');
+}
+
+function openRestock(idx) {
+  document.getElementById('restock-idx').value = idx;
+  document.getElementById('restock-nama').textContent = produk[idx].nama+' (stok: '+produk[idx].stok+')';
+  document.getElementById('restock-qty').value = 10;
+  openModal('modal-restock');
+}
+
+function simpanRestock() {
+  const idx = parseInt(document.getElementById('restock-idx').value);
+  const qty = parseInt(document.getElementById('restock-qty').value)||0;
+  if(qty<=0) { showToast('⚠️ Jumlah restock harus lebih dari 0'); return; }
+  produk[idx].stok += qty;
+  save('tb_produk', produk);
+  // Catat di keuangan sebagai pengeluaran
+  const p = produk[idx];
+  const biaya = p.harga * qty * 0.7; // estimasi HPP
+  const entry = {
+    id: 'KEU-'+Date.now(),
+    keterangan: 'Restock: '+p.nama+' ('+qty+' unit)',
+    jenis: 'keluar',
+    nominal: Math.round(biaya),
+    tgl: new Date().toISOString().slice(0,10)
+  };
+  keuangan.push(entry);
+  save('tb_keuangan', keuangan);
+  closeModal('modal-restock');
+  showToast('✅ Restock '+qty+' unit berhasil! Stok: '+produk[idx].stok);
+  renderStok(); renderDashboard();
+}
+
+function simpanPelanggan() {
+  const nama = document.getElementById('cust-nama').value.trim();
+  const telp = document.getElementById('cust-telp').value.trim();
+  const tier = document.getElementById('cust-tier').value;
+  if(!nama) { showToast('⚠️ Nama pelanggan wajib diisi!'); return; }
+  const colors = ['#1A6B4A','#2563EB','#7C3AED','#DC2626','#B45309','#0F6E56'];
+  pelanggan.push({nama,telp,tier,warna:colors[pelanggan.length%colors.length]});
+  save('tb_pelanggan', pelanggan);
+  closeModal('modal-pelanggan');
+  showToast('✅ Pelanggan '+nama+' berhasil ditambahkan!');
+  renderPelanggan(); renderDashboard();
+}
+
+function tambahKeuangan() {
+  const ket = document.getElementById('keu-ket').value.trim();
+  const jenis = document.getElementById('keu-jenis').value;
+  const nominal = parseInt(document.getElementById('keu-nominal').value)||0;
+  if(!ket) { showToast('⚠️ Keterangan wajib diisi!'); return; }
+  if(nominal<=0) { showToast('⚠️ Nominal harus lebih dari 0'); return; }
+  const entry = {
+    id: 'KEU-'+Date.now(),
+    keterangan: ket, jenis, nominal,
+    tgl: new Date().toISOString().slice(0,10)
+  };
+  keuangan.push(entry);
+  save('tb_keuangan', keuangan);
+  document.getElementById('keu-ket').value = '';
+  document.getElementById('keu-nominal').value = '';
+  showToast('✅ '+(jenis==='masuk'?'Pemasukan':'Pengeluaran')+' berhasil dicatat!');
+  renderKeuangan();
+}
+
+function hapusKeuangan(id) {
+  if(!confirm('Hapus entri ini?')) return;
+  keuangan = keuangan.filter(k=>k.id!==id);
+  save('tb_keuangan', keuangan);
+  renderKeuangan();
+  showToast('🗑️ Entri dihapus');
+}
+
+function simpanPengaturan() {
+  pengaturan.nama = document.getElementById('set-nama').value;
+  pengaturan.alamat = document.getElementById('set-alamat').value;
+  pengaturan.telp = document.getElementById('set-telp').value;
+  pengaturan.email = document.getElementById('set-email').value;
+  save('tb_pengaturan', pengaturan);
+  document.querySelector('.brand-name').textContent = pengaturan.nama||'Toko Berkah';
+  showToast('✅ Pengaturan disimpan!');
+}
+
+function resetData() {
+  if(!confirm('Reset SEMUA data transaksi dan keuangan? Data produk dan pelanggan tetap ada.')) return;
+  transaksi = [];
+  keuangan = [];
+  save('tb_transaksi', transaksi);
+  save('tb_keuangan', keuangan);
+  renderDashboard();
+  showToast('🗑️ Data transaksi dan keuangan direset');
+}
+
+function exportCSV() {
+  const headers = ['ID','Pelanggan','Produk','Qty','Total','Metode','Tanggal','Status'];
+  const rows = transaksi.map(t=>[t.id,t.pelanggan,t.produkNama,t.qty,t.total,t.metode,t.tanggal,t.status]);
+  const csv = [headers,...rows].map(r=>r.join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='transaksi_tokoberkah.csv'; a.click();
+  showToast('📤 File CSV berhasil diexport!');
+}
+
+// ==================== MODAL ====================
+
+function openModal(id) {
+  if(id==='modal-transaksi') {
+    populateProdukSelect();
+    document.getElementById('trx-pelanggan').value='';
+    document.getElementById('trx-qty').value='1';
+    document.getElementById('trx-diskon').value='0';
+    document.getElementById('trx-produk').value='';
+    document.getElementById('trx-total-preview').textContent='Rp 0';
+  }
+  if(id==='modal-tambah-produk') {
+    document.getElementById('prod-modal-title').textContent = 'Tambah Produk Baru';
+    document.getElementById('edit-produk-idx').value = '-1';
+    document.getElementById('p-nama').value='';
+    document.getElementById('p-ikon').value='';
+    document.getElementById('p-harga').value='';
+    document.getElementById('p-stok').value='';
+    document.getElementById('p-min').value='10';
+  }
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', function(e) {
+    if(e.target===this) this.classList.remove('open');
+  });
+});
+
+// ==================== UTILS ====================
+
+function toggleSwitch(el) {
+  const on = el.style.background.includes('1A6B4A') || el.style.background.includes('var(--primary)');
+  el.style.background = on ? 'var(--border)' : 'var(--primary)';
+  const knob = el.querySelector('span');
+  knob.style.marginLeft = on ? '0' : 'auto';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ==================== INIT ====================
+
+// Muat nama toko
+document.querySelector('.brand-name').textContent = pengaturan.nama||'Toko Berkah';
+// Render dashboard on load
+renderDashboard();
+renderPengaturan();
+</script>
+</body>
+</html>
